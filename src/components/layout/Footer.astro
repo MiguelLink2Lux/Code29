@@ -19,7 +19,7 @@ const t = translations.footer[lang]
   </div>
 
   <div class="footer__bottom">
-    <p class="footer__copy" data-i18n="footer.copy">{t.copy}</p>
+    <p class="footer__copy" data-i18n="footer.copy">{t.copy} <span>{new Date().getFullYear()}</span></p>
 
     <nav class="footer__legal" aria-label="Legal">
       {

@@ -796,7 +796,7 @@ export const translations = {
   footer: {
     es: {
       status: 'STATUS: SISTEMA_ONLINE | UPTIME: 99.99% | CIFRADO: AES-256',
-      copy: '© 2026 CODE29 // TODOS LOS DERECHOS RESERVADOS',
+      copy: 'CODE29 // TODOS LOS DERECHOS RESERVADOS',
       legalLinks: [
         { label: 'Aviso Legal', href: '/legal-notice' },
         { label: 'Privacidad', href: '/privacy-policy' },
@@ -806,7 +806,7 @@ export const translations = {
     },
     en: {
       status: 'STATUS: SYSTEM_ONLINE | UPTIME: 99.99% | ENCRYPTION: AES-256',
-      copy: '© 2026 CODE29 // ALL RIGHTS RESERVED',
+      copy: 'CODE29 // ALL RIGHTS RESERVED',
       legalLinks: [
         { label: 'Legal Notice', href: '/legal-notice' },
         { label: 'Privacy', href: '/privacy-policy' },
