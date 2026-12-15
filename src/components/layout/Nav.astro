@@ -54,45 +54,16 @@ function resolveNavHref(href: string): string {
 </nav>
 
 <script>
+  import { setupMobileMenu } from '@/utils/mobile-menu.ts'
+
   const nav = document.querySelector('.nav')
   const toggle = nav?.querySelector<HTMLButtonElement>('.nav__toggle')
   const panel = nav?.querySelector<HTMLElement>('.nav__panel')
-  const closers = nav?.querySelectorAll<HTMLAnchorElement>('.nav__link, .nav__cta')
 
-  function closeMobileMenu(): void {
-    if (!nav || !toggle || !panel) return
-    nav.dataset.mobileOpen = 'false'
-    toggle.setAttribute('aria-expanded', 'false')
-    panel.setAttribute('aria-hidden', 'true')
+  // Initialize mobile menu
+  if (nav && toggle && panel) {
+    setupMobileMenu(nav, toggle, panel)
   }
-
-  function openMobileMenu(): void {
-    if (!nav || !toggle || !panel) return
-    nav.dataset.mobileOpen = 'true'
-    toggle.setAttribute('aria-expanded', 'true')
-    panel.setAttribute('aria-hidden', 'false')
-  }
-
-  closeMobileMenu()
-
-  toggle?.addEventListener('click', () => {
-    if (nav?.dataset.mobileOpen === 'true') {
-      closeMobileMenu()
-      return
-    }
-
-    openMobileMenu()
-  })
-
-  closers?.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 640) closeMobileMenu()
-    })
-  })
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 640) closeMobileMenu()
-  })
 </script>
 
 <style>
