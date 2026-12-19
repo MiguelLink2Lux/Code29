@@ -9,7 +9,11 @@ export function setupMobileMenu(nav: HTMLElement, toggle: HTMLButtonElement, pan
     if (!nav || !toggle || !panel) return;
     nav.dataset.mobileOpen = 'false';
     toggle.setAttribute('aria-expanded', 'false');
-    panel.setAttribute('aria-hidden', 'true');
+    if (window.innerWidth <= 640) {
+      panel.setAttribute('aria-hidden', 'true');
+    } else {
+      panel.removeAttribute('aria-hidden');
+    }
   }
 
   function openMobileMenu(): void {
