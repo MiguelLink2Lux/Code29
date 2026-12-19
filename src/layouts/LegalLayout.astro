@@ -55,7 +55,12 @@ const { title, description = 'Información legal — CODE29' } = Astro.props
     background-color: var(--color-base);
     color: var(--color-text);
     -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
