@@ -36,3 +36,24 @@ export function useTranslations<K extends keyof typeof translations>(
 ): (typeof translations)[K][typeof lang] {
   return translations[section][lang]
 }
+
+/**
+ * Apply aria-label translations to elements with data-i18n-aria-label attribute.
+ * 
+ * @param root - The root element to search for elements with data-i18n-aria-label
+ * @param lang - The language to translate to
+ * @param resolve - Function to resolve translation keys into strings
+ */
+export function applyAriaLabels(root: ParentNode, lang: Lang, resolve: (key: string) => string | null): void {
+  const elements = root.querySelectorAll<HTMLElement>('[data-i18n-aria-label]')
+  
+  elements.forEach((el) => {
+    const key = el.dataset.i18nAriaLabel
+    if (!key) return
+    
+    const translation = resolve(key)
+    if (translation !== null) {
+      el.setAttribute('aria-label', translation)
+    }
+  })
+}
