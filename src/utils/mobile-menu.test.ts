@@ -175,4 +175,34 @@ describe('setupMobileMenu', () => {
     
     expect(mockNav.dataset.mobileOpen).toBe('false');
   });
+
+  // Test 2: With innerWidth 375, when opening and closing menu with button panel should have aria-hidden="true"
+  it('should have aria-hidden="true" when opening and closing menu on mobile screen size', () => {
+    // Set window width to mobile size (375px)
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: 375,
+    });
+    
+    setupMobileMenu(mockNav, mockToggle, mockPanel);
+    
+    // Open the menu
+    const clickHandler = mockToggle.addEventListener.mock.calls.find(call => call[0] === 'click')[1];
+    if (clickHandler) {
+      clickHandler({}); // Open menu
+    }
+    
+    // Check that aria-hidden is set to false when opening on mobile
+    expect(mockPanel.setAttribute).toHaveBeenCalledWith('aria-hidden', 'false');
+    
+    // Close the menu
+    if (clickHandler) {
+      clickHandler({}); // Close menu
+    }
+    
+    // Check that aria-hidden is set to true when closing on mobile
+    expect(mockPanel.setAttribute).toHaveBeenCalledWith('aria-hidden', 'true');
+  });
+
 });
