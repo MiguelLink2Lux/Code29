@@ -16,7 +16,7 @@ function resolveNavHref(href: string): string {
 
 <nav class="nav">
   <div class="nav__bar">
-    <a href="/" class="nav__logo" aria-label="CODE29 — Inicio">
+    <a href="/" class="nav__logo" data-i18n-aria-label="a11y.home">
       CODE<span class="nav__logo-accent">29</span>
     </a>
 
@@ -25,7 +25,8 @@ function resolveNavHref(href: string): string {
       type="button"
       aria-expanded="false"
       aria-controls="nav-panel"
-      aria-label="Toggle navigation menu"
+      data-i18n-aria-label="a11y.menuToggle"
+      aria-label="Abrir o cerrar el menú"
     >
       <span></span>
       <span></span>

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { DEFAULT_LANG, getLang, resolveBrowserLang, useTranslations } from '@/utils/i18n'
+import { DEFAULT_LANG, getLang, resolveBrowserLang, useTranslations, applyAriaLabels } from '@/utils/i18n'
 
 afterEach(() => {
   localStorage.clear()
@@ -57,5 +57,43 @@ describe('useTranslations', () => {
         Object.keys(useTranslations(section, 'en')).sort(),
       )
     }
+  })
+})
+
+describe('applyAriaLabels', () => {
+  it('changes aria-label when resolve returns text', () => {
+    // Create a mock DOM element with data-i18n-aria-label
+    const mockElement = document.createElement('button')
+    mockElement.setAttribute('data-i18n-aria-label', 'menuToggle')
+    mockElement.setAttribute('aria-label', 'Toggle navigation menu')
+    
+    const root = document.createElement('div')
+    root.appendChild(mockElement)
+    
+    // Mock resolve function that returns translation
+    const mockResolve = (_key: string) => {
+      return 'Abrir o cerrar el menú'
+    }
+    
+    applyAriaLabels(root, 'es', mockResolve)
+    
+    expect(mockElement.getAttribute('aria-label')).toBe('Abrir o cerrar el menú')
+  })
+
+  it('does not touch aria-label when resolve returns null', () => {
+    // Create a mock DOM element with data-i18n-aria-label
+    const mockElement = document.createElement('button')
+    mockElement.setAttribute('data-i18n-aria-label', 'menuToggle')
+    mockElement.setAttribute('aria-label', 'Toggle navigation menu')
+    
+    const root = document.createElement('div')
+    root.appendChild(mockElement)
+    
+    // Mock resolve function that returns null
+    const mockResolve = (_key: string) => null
+    
+    applyAriaLabels(root, 'es', mockResolve)
+    
+    expect(mockElement.getAttribute('aria-label')).toBe('Toggle navigation menu')
   })
 })
