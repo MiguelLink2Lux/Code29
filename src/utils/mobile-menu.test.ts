@@ -28,6 +28,7 @@ describe('setupMobileMenu', () => {
     mockPanel = {
       setAttribute: vi.fn(),
       addEventListener: vi.fn(),
+      removeAttribute: vi.fn(),
     } as unknown as HTMLElement;
 
     mockClosers = [
@@ -203,6 +204,64 @@ describe('setupMobileMenu', () => {
     
     // Check that aria-hidden is set to true when closing on mobile
     expect(mockPanel.setAttribute).toHaveBeenCalledWith('aria-hidden', 'true');
+  });
+
+  // Test 3: With innerWidth 1024, after opening menu and triggering resize event, panel should have removeAttribute('aria-hidden')
+  it('should remove aria-hidden attribute when resizing to desktop after opening menu', () => {
+    // Set window width to desktop size (1024px)
+    Object.defineProperty(window, 'innerWidth', {
+      writable: true,
+      configurable: true,
+      value: 1024,
+    });
+    
+    setupMobileMenu(mockNav, mockToggle, mockPanel);
+    
+    // Open the menu first
+    const clickHandler = mockToggle.addEventListener.mock.calls.find(call => call[0] === 'click')[1];
+    if (clickHandler) {
+      clickHandler({}); // Open menu
+    }
+    
+    // Verify that aria-hidden was set to false when opening
+    expect(mockPanel.setAttribute).toHaveBeenCalledWith('aria-hidden', 'false');
+    
+    // Mock the resize event listener function directly since we can't access window.addEventListener.mock.calls
+    // We need to call the resize handler manually by accessing it from the setup
+    const originalAddEventListener = window.addEventListener;
+    
+    // We'll create a mock resize handler and check if it's called correctly
+    let resizeHandler: ((event: Event) => void) | null = null;
+    
+    // Mock window.addEventListener to capture the resize handler
+    window.addEventListener = vi.fn((event, handler) => {
+      if (event === 'resize') {
+        resizeHandler = handler as (event: Event) => void;
+      }
+      // Call the original to maintain normal behavior
+      originalAddEventListener.call(window, event, handler);
+    });
+    
+    // Re-setup the mobile menu to capture the resize handler
+    mockNav.dataset.mobileOpen = 'false';
+    setupMobileMenu(mockNav, mockToggle, mockPanel);
+    
+    // Open the menu again
+    const clickHandler2 = mockToggle.addEventListener.mock.calls.find(call => call[0] === 'click')[1];
+    if (clickHandler2) {
+      clickHandler2({}); // Open menu
+    }
+    
+    // Trigger resize event manually by calling the captured handler
+    if (resizeHandler) {
+      resizeHandler({} as Event); // Trigger resize event
+    }
+    
+    // Check that removeAttribute was called on the panel to remove aria-hidden
+    expect(mockPanel.removeAttribute).toHaveBeenCalledWith('aria-hidden');
+    
+    // Verify that setAttribute with 'aria-hidden', 'true' was NOT called
+    expect(mockPanel.setAttribute).not.toHaveBeenCalledWith('aria-hidden', 'true');
   });
 
 });
