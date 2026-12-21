@@ -815,6 +815,19 @@ export const translations = {
       cookiePreferences: 'Cookie preferences',
     },
   },
+
+  a11y: {
+    es: {
+      menuToggle: 'Abrir o cerrar el menú',
+      home: 'CODE29 — Inicio',
+      cookieSettings: 'Abrir preferencias de cookies',
+    },
+    en: {
+      menuToggle: 'Open or close the menu',
+      home: 'CODE29 — Home',
+      cookieSettings: 'Open cookie preferences',
+    },
+  },
 } as const
 
 export type Lang = 'es' | 'en'
