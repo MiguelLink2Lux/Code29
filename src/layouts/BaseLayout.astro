@@ -85,8 +85,9 @@ const isHomePage = Astro.url.pathname === '/'
     />
   </head>
   <body>
+    <a href="#main-content" class="skip-link" data-i18n="a11y.skipLink">Saltar al contenido</a>
     <Nav />
-    <main>
+    <main id="main-content">
       <slot />
     </main>
     {
@@ -223,5 +224,29 @@ const isHomePage = Astro.url.pathname === '/'
 
   body {
     min-height: 100dvh;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .skip-link:focus {
+    position: absolute;
+    left: var(--space-4);
+    top: var(--space-4);
+    width: auto;
+    height: auto;
+    overflow: visible;
+    background-color: var(--color-surface-1);
+    color: var(--color-primary);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius);
+    text-decoration: none;
+    z-index: 9999;
   }
 </style>
