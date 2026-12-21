@@ -821,11 +821,13 @@ export const translations = {
       menuToggle: 'Abrir o cerrar el menú',
       home: 'CODE29 — Inicio',
       cookieSettings: 'Abrir preferencias de cookies',
+      skipLink: 'Saltar al contenido',
     },
     en: {
       menuToggle: 'Open or close the menu',
       home: 'CODE29 — Home',
       cookieSettings: 'Open cookie preferences',
+      skipLink: 'Skip to content',
     },
   },
 } as const

@@ -90,4 +90,14 @@ describe('translation keys consistency', () => {
       }
     }
   })
+
+  it('should have skipLink in a11y section for both languages', () => {
+    // Test that a11y.skipLink exists in both languages
+    expect(translations.a11y.es).toHaveProperty('skipLink')
+    expect(translations.a11y.en).toHaveProperty('skipLink')
+    
+    // Test the actual values
+    expect(translations.a11y.es.skipLink).toBe('Saltar al contenido')
+    expect(translations.a11y.en.skipLink).toBe('Skip to content')
+  })
 })
