@@ -38,6 +38,20 @@ export function useTranslations<K extends keyof typeof translations>(
 }
 
 /**
+ * Convert a translation key to a language-specific key.
+ * 
+ * For example, given key="a11y.menuToggle" and lang="en", this returns "a11y.en.menuToggle".
+ * 
+ * @param key - The translation key
+ * @param lang - The target language
+ * @returns The language-specific key
+ */
+export function toLangKey(key: string, lang: Lang): string {
+  const parts = key.split('.')
+  return [parts[0], lang, ...parts.slice(1)].join('.')
+}
+
+/**
  * Apply aria-label translations to elements with data-i18n-aria-label attribute.
  * 
  * @param root - The root element to search for elements with data-i18n-aria-label

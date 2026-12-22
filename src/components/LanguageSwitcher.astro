@@ -16,7 +16,7 @@
 <script>
   import { translations } from '../i18n/translations'
   import type { Lang } from '../i18n/translations'
-  import { resolveBrowserLang, applyAriaLabels } from '../utils/i18n'
+  import { resolveBrowserLang, applyAriaLabels, toLangKey } from '../utils/i18n'
 
   // Resolve a dot-notated key like "stats.0.label" from the translations object
   function resolveKey(lang: Lang, key: string): string | null {
@@ -55,7 +55,7 @@
     })
 
     // Apply aria-label translations
-    applyAriaLabels(document, lang, (key) => resolveKey(lang, `a11y.${key}`))
+    applyAriaLabels(document, lang, (key) => resolveKey(lang, toLangKey(key, lang)))
 
     // Update html[lang] attribute for accessibility
     document.documentElement.lang = lang

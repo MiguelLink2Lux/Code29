@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { DEFAULT_LANG, getLang, resolveBrowserLang, useTranslations, applyAriaLabels } from '@/utils/i18n'
+import { DEFAULT_LANG, getLang, resolveBrowserLang, useTranslations, applyAriaLabels, toLangKey } from '@/utils/i18n'
 
 afterEach(() => {
   localStorage.clear()
@@ -95,5 +95,13 @@ describe('applyAriaLabels', () => {
     applyAriaLabels(root, 'es', mockResolve)
     
     expect(mockElement.getAttribute('aria-label')).toBe('Toggle navigation menu')
+  })
+})
+
+describe('toLangKey', () => {
+  it('converts a key to language-specific format', () => {
+    expect(toLangKey('a11y.menuToggle', 'en')).toBe('a11y.en.menuToggle')
+    expect(toLangKey('a11y.cookieSettings', 'es')).toBe('a11y.es.cookieSettings')
+    expect(toLangKey('hero.tag', 'en')).toBe('hero.en.tag')
   })
 })
